@@ -1,4 +1,4 @@
-package com.dbc.motas.domain.dto.Pet;
+package com.dbc.motas.domain.dto.pet;
 
 import com.dbc.motas.domain.enums.Specie;
 

@@ -1,11 +1,11 @@
-package com.dbc.motas.domain.dto.Client;
+package com.dbc.motas.domain.dto.client;
 
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Positive;
 
-public record CreateClientDTO(
+public record UpdateClientDTO(
         @NotNull(message = "DocumentId is obligatory")
         @Positive(message = "DocumentId should be a positive number")
         String documentId,
@@ -25,4 +25,5 @@ public record CreateClientDTO(
 
         String address
 ) {
+
 }

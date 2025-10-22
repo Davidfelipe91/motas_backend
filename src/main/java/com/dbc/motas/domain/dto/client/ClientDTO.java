@@ -1,4 +1,4 @@
-package com.dbc.motas.domain.dto.Client;
+package com.dbc.motas.domain.dto.client;
 
 public record ClientDTO(
         Integer id,

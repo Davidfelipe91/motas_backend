@@ -1,10 +1,16 @@
 package com.dbc.motas.persistence.entity;
 
 import jakarta.persistence.*;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
 
 import java.time.LocalDateTime;
 
 @Entity
+@Getter
+@Setter
+@NoArgsConstructor
 @Table(name = "appointments")
 public class AppointmentEntity {
     @Id
@@ -16,20 +22,4 @@ public class AppointmentEntity {
     private LocalDateTime date;
 
 //    TASK: relation with Service and Client
-
-    public Integer getId() {
-        return id;
-    }
-
-    public void setId(Integer id) {
-        this.id = id;
-    }
-
-    public LocalDateTime getDate() {
-        return date;
-    }
-
-    public void setDate(LocalDateTime date) {
-        this.date = date;
-    }
 }

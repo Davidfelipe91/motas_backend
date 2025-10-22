@@ -1,15 +1,32 @@
+#services:
+#  postgres:
+#    image: 'postgres:latest'
+#    environment:
+#      - 'POSTGRES_DB=veterinary'
+#      - 'POSTGRES_PASSWORD=123'
+#      - 'POSTGRES_USER=dbcAdmin'
+#    ports:
+#      - '5432:5432'
+#    volumes:
+#      - postgres_data:/var/lib/postgresql/data
+#
+#volumes:
+#  postgres_data:
+#    name: "postgres_data"
+
 services:
-  postgres:
-    image: 'postgres:latest'
+  mysql:
+    image: 'mysql:latest'
     environment:
-      - 'POSTGRES_DB=veterinary'
-      - 'POSTGRES_PASSWORD=123'
-      - 'POSTGRES_USER=dbcAdmin'
+      MYSQL_DATABASE: veterinary
+      MYSQL_USER: dbcAdmin
+      MYSQL_PASSWORD: 123
+      MYSQL_ROOT_PASSWORD: root
     ports:
-      - '5432:5432'
+      - "3306:3306"
     volumes:
-      - postgres_data:/var/lib/postgresql/data
+      - mysql_data:/var/lib/mysql
 
 volumes:
-  postgres_data:
-    name: "postgres_data"
+  mysql_data:
+    name: "mysql_data"

@@ -2,11 +2,17 @@ package com.dbc.motas.persistence.entity;
 
 
 import jakarta.persistence.*;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
 
 import java.time.LocalDateTime;
 
 @Entity
 @Table(name = "invoices")
+@Getter
+@Setter
+@NoArgsConstructor
 public class InvoiceEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -26,8 +32,4 @@ public class InvoiceEntity {
     private String notes;
 
     //    TASK: relation with Product, Service and I don't know what more!
-
-
-
-
 }

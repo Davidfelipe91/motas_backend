@@ -1,14 +1,14 @@
 package com.dbc.motas.web.controller;
 
-import com.dbc.motas.domain.dto.Pet.PetDTO;
-import com.dbc.motas.domain.dto.Pet.UpdatePetDTO;
+import com.dbc.motas.domain.dto.common.PageResponseDTO;
+import com.dbc.motas.domain.dto.pet.CreatePetDTO;
+import com.dbc.motas.domain.dto.pet.PetDTO;
+import com.dbc.motas.domain.dto.pet.UpdatePetDTO;
 import com.dbc.motas.domain.service.PetService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-
-import java.util.List;
 
 @RestController
 @RequestMapping("/pets")
@@ -20,7 +20,7 @@ public class PetController {
     }
 
     @GetMapping()
-    public ResponseEntity<List<PetDTO>> getAll() {
+    public ResponseEntity<PageResponseDTO<PetDTO>> getAll() {
         return ResponseEntity.ok(this.petService.getAll());
     }
 
@@ -32,8 +32,8 @@ public class PetController {
     }
 
     @PostMapping()
-    public ResponseEntity<PetDTO> create(@RequestBody PetDTO petDTO) {
-        return ResponseEntity.status(HttpStatus.CREATED).body(this.petService.create(petDTO));
+    public ResponseEntity<PetDTO> create(@RequestBody @Valid CreatePetDTO createPetDTO) {
+        return ResponseEntity.status(HttpStatus.CREATED).body(this.petService.create(createPetDTO));
     }
 
     @PatchMapping("/{id}")

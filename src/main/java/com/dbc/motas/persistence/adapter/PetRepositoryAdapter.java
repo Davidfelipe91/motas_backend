@@ -1,29 +1,38 @@
-package com.dbc.motas.persistence;
+package com.dbc.motas.persistence.adapter;
 
-import com.dbc.motas.domain.dto.Pet.PetDTO;
-import com.dbc.motas.domain.dto.Pet.UpdatePetDTO;
-import com.dbc.motas.domain.exception.SpeciesValueUnacceptedException;
+import com.dbc.motas.domain.dto.common.PageResponseDTO;
+import com.dbc.motas.domain.dto.pet.CreatePetDTO;
+import com.dbc.motas.domain.dto.pet.PetDTO;
+import com.dbc.motas.domain.dto.pet.UpdatePetDTO;
 import com.dbc.motas.domain.repository.PetRepository;
 import com.dbc.motas.persistence.crud.CrudPetEntity;
 import com.dbc.motas.persistence.entity.PetEntity;
+import com.dbc.motas.persistence.mapper.PageMapper;
 import com.dbc.motas.persistence.mapper.PetMapper;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Repository;
 
-import java.util.List;
-
 @Repository
-public class PetEntityRepository implements PetRepository {
+public class PetRepositoryAdapter implements PetRepository {
     private final CrudPetEntity crudPetEntity;
     private final PetMapper petMapper;
+    private final PageMapper pageMapper;
 
-    public PetEntityRepository(CrudPetEntity crudPetEntity, PetMapper petMapper) {
+    public PetRepositoryAdapter(CrudPetEntity crudPetEntity, PetMapper petMapper, PageMapper pageMapper) {
         this.crudPetEntity = crudPetEntity;
         this.petMapper = petMapper;
+        this.pageMapper = pageMapper;
     }
 
     @Override
-    public List<PetDTO> getAll() {
-        return this.petMapper.toDto(this.crudPetEntity.findAll());
+    public PageResponseDTO<PetDTO> getAll(int page, int elements) {
+        Pageable pageable = PageRequest.of(page, elements);
+        Page<PetEntity> petPage = this.crudPetEntity.findAll(pageable);
+
+        Page<PetDTO> petDtoPage = petPage.map(petMapper::toDto);
+        return pageMapper.toDto(petDtoPage);
     }
 
     @Override
@@ -33,8 +42,8 @@ public class PetEntityRepository implements PetRepository {
     }
 
     @Override
-    public PetDTO create(PetDTO petDTO) {
-        PetEntity petEntity = this.petMapper.toEntity(petDTO);
+    public PetDTO create(CreatePetDTO createPetDTO) {
+        PetEntity petEntity = this.petMapper.toEntity(createPetDTO);
         return this.petMapper.toDto(this.crudPetEntity.save(petEntity));
     }
 

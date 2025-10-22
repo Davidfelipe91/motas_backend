@@ -1,7 +1,8 @@
-package com.dbc.motas.domain.dto.Assistant;
+package com.dbc.motas.domain.dto.veterinarian;
 
-public record AssistantDTO(
+public record VeterinarianDTO(
         Integer id,
+        Integer tp,
         String documentId,
         String firstName,
         String lastName,

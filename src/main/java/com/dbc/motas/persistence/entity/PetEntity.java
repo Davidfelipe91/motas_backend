@@ -1,10 +1,21 @@
 package com.dbc.motas.persistence.entity;
 
-
 import jakarta.persistence.*;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+import org.springframework.data.annotation.CreatedDate;
+import org.springframework.data.annotation.LastModifiedDate;
+import org.springframework.data.jpa.domain.support.AuditingEntityListener;
+
+import java.time.LocalDateTime;
+import java.util.List;
 
 @Entity
 @Table(name = "pets")
+@Getter
+@Setter
+@NoArgsConstructor
 public class PetEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -23,43 +34,9 @@ public class PetEntity {
     @Column(name = "breed", nullable = false)
     private String breed;
 
-    public Integer getId() {
-        return id;
-    }
+    @OneToMany(mappedBy = "pet", cascade = CascadeType.ALL)
+    private List<MedicalCareEntity> medicalCares;
 
-    public void setId(Integer id) {
-        this.id = id;
-    }
-
-    public String getName() {
-        return name;
-    }
-
-    public void setName(String name) {
-        this.name = name;
-    }
-
-    public String getBreed() {
-        return breed;
-    }
-
-    public void setBreed(String breed) {
-        this.breed = breed;
-    }
-
-    public String getSpecies() {
-        return species;
-    }
-
-    public void setSpecies(String species) {
-        this.species = species;
-    }
-
-    public Integer getAge() {
-        return age;
-    }
-
-    public void setAge(Integer age) {
-        this.age = age;
-    }
+    @OneToOne(mappedBy = "pet", fetch = FetchType.LAZY)
+    private MedicalRecordEntity medicalRecord;
 }

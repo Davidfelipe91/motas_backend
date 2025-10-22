@@ -1,16 +1,16 @@
 package com.dbc.motas.domain.repository;
 
-import com.dbc.motas.domain.dto.Pet.PetDTO;
-import com.dbc.motas.domain.dto.Pet.UpdatePetDTO;
-
-import java.util.List;
+import com.dbc.motas.domain.dto.common.PageResponseDTO;
+import com.dbc.motas.domain.dto.pet.CreatePetDTO;
+import com.dbc.motas.domain.dto.pet.PetDTO;
+import com.dbc.motas.domain.dto.pet.UpdatePetDTO;
 
 public interface PetRepository {
-    List<PetDTO> getAll();
+    PageResponseDTO<PetDTO> getAll(int page, int elements);
 
     PetDTO getById(Integer id);
 
-    PetDTO create(PetDTO petDTO);
+    PetDTO create(CreatePetDTO createPetDTO);
 
     PetDTO update(Integer id, UpdatePetDTO updatePetDTO);
 

@@ -1,11 +1,11 @@
 package com.dbc.motas.domain.service;
 
-import com.dbc.motas.domain.dto.Pet.PetDTO;
-import com.dbc.motas.domain.dto.Pet.UpdatePetDTO;
+import com.dbc.motas.domain.dto.common.PageResponseDTO;
+import com.dbc.motas.domain.dto.pet.CreatePetDTO;
+import com.dbc.motas.domain.dto.pet.PetDTO;
+import com.dbc.motas.domain.dto.pet.UpdatePetDTO;
 import com.dbc.motas.domain.repository.PetRepository;
 import org.springframework.stereotype.Service;
-
-import java.util.List;
 
 @Service
 public class PetService {
@@ -15,23 +15,23 @@ public class PetService {
         this.petRepository = petRepository;
     }
 
-    public List<PetDTO> getAll() {
-        return this.petRepository.getAll();
+    public PageResponseDTO<PetDTO> getAll() {
+        return this.petRepository.getAll(0, 10);
     }
 
     public PetDTO getById(Integer id) {
         return this.petRepository.getById(id);
     }
 
-    public PetDTO create(PetDTO petDTO) {
-        return this.petRepository.create(petDTO);
+    public PetDTO create(CreatePetDTO createPetDTO) {
+        return this.petRepository.create(createPetDTO);
     }
 
     public PetDTO update(Integer id, UpdatePetDTO updatePetDTO) {
         return this.petRepository.update(id, updatePetDTO);
     }
 
-    public void delete(Integer id){
+    public void delete(Integer id) {
         this.petRepository.delete(id);
     }
 
